@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Login Admin</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/admin/login"><span class="brand-mark">🎬</span><span>NOBAR YSU · ADMIN</span></a>
+    </div>
+  </header>
+
+  <main>
+    <form class="card login-card" id="login-form" novalidate>
+      <h2>Login Admin</h2>
+      <p class="sub">Halaman ini khusus panitia untuk melihat laporan pemesanan tiket.</p>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="field error" id="login-error" aria-live="polite"></p>
+      <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+    </form>
+  </main>
+
+  <footer class="footer">© Nobar YSU</footer>
+
+  <script src="/assets/js/common.js"></script>
+  <script>
+    'use strict';
+    const form = $('#login-form');
+    form.username.focus();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('button[type=submit]', form);
+      const errorEl = $('#login-error');
+      errorEl.textContent = '';
+      btn.disabled = true;
+      try {
+        await api('/api/admin/login', {
+          method: 'POST',
+          body: { username: form.username.value, password: form.password.value },
+        });
+        location.href = '/admin';
+      } catch (err) {
+        errorEl.textContent = err.message;
+        form.password.value = '';
+        form.password.focus();
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

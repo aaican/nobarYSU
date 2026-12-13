@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesan Tiket</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">🎬</span><span>NOBAR YSU</span></a>
+    </div>
+  </header>
+
+  <main>
+    <ol class="steps">
+      <li class="active"><span class="num">1</span><span class="label">Data Pemesan</span></li>
+      <li><span class="num">2</span><span class="label">Pilih Kursi</span></li>
+      <li><span class="num">3</span><span class="label">Selesai</span></li>
+    </ol>
+
+    <section class="card event-card" id="event">
+      <div class="poster"></div>
+      <div class="event-meta">
+        <span class="tag" data-event="title"></span>
+        <h1 data-event="movie">Memuat…</h1>
+        <dl></dl>
+        <p class="availability" id="availability"></p>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div id="returning" hidden>
+          <h2>Selamat datang kembali!</h2>
+          <p class="sub">Anda terdaftar sebagai <strong id="returning-name"></strong> (<span id="returning-wa"></span>).</p>
+          <a class="btn btn-primary btn-block" href="/seats">Lanjut Pilih Kursi</a>
+          <p style="text-align:center;margin:14px 0 0;font-size:.9rem">
+            Bukan Anda? <button type="button" class="link-btn" id="change-data">Ganti data pemesan</button>
+          </p>
+        </div>
+
+        <form id="register-form" novalidate>
+          <h2>Data Pemesan</h2>
+          <p class="sub">Isi nama dan nomor WhatsApp aktif untuk melanjutkan ke pemilihan kursi.</p>
+
+          <div class="field" id="f-name">
+            <label for="name">Nama Lengkap</label>
+            <input id="name" name="name" autocomplete="name" maxlength="60" placeholder="Contoh: Budi Santoso" required>
+            <div class="error" aria-live="polite"></div>
+          </div>
+
+          <div class="field" id="f-whatsapp">
+            <label for="whatsapp">Nomor WhatsApp</label>
+            <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="081234567890" required>
+            <div class="hint">Nomor ini digunakan panitia untuk konfirmasi tiket.</div>
+            <div class="error" aria-live="polite"></div>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">Lanjut Pilih Kursi →</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Cara Pemesanan</h2>
+        <ol class="info-list">
+          <li>Isi nama lengkap dan nomor WhatsApp aktif.</li>
+          <li>Pilih kursi langsung pada denah studio. Kursi bergaris sudah dipesan orang lain.</li>
+          <li>Periksa kembali pilihan Anda lalu tekan <strong>Pesan Sekarang</strong>.</li>
+          <li>Simpan <strong>kode pemesanan</strong> yang muncul dan tunjukkan saat masuk studio.</li>
+        </ol>
+        <p class="notice notice-info" style="margin-top:16px">Kursi yang sudah berhasil dipesan tidak dapat dipilih oleh pemesan lain.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">© Nobar YSU</footer>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/index.js"></script>
+</body>
+</html>
