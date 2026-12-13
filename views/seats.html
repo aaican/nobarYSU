@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilih Kursi</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">🎬</span><span>NOBAR YSU</span></a>
+      <div class="topbar-user">
+        Halo, <strong id="user-name"></strong><br>
+        <span id="user-wa"></span> · <button type="button" class="link-btn" id="logout">Ganti data</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <ol class="steps">
+      <li class="done"><span class="num">✓</span><span class="label">Data Pemesan</span></li>
+      <li class="active"><span class="num">2</span><span class="label">Pilih Kursi</span></li>
+      <li><span class="num">3</span><span class="label">Selesai</span></li>
+    </ol>
+
+    <div class="booking-layout">
+      <section>
+        <div class="card" style="padding:16px;margin-bottom:14px" id="event-line">
+          <strong data-event="movie"></strong>
+          <span style="color:var(--muted)" id="event-sub"></span>
+        </div>
+        <div id="seatmap"><div class="card">Memuat denah kursi…</div></div>
+      </section>
+
+      <aside class="card summary">
+        <h3>Ringkasan Pesanan</h3>
+        <div class="summary-row"><span>Kursi dipilih</span><span id="count">0</span></div>
+        <div class="chips" id="chips"><span class="empty">Belum ada kursi dipilih</span></div>
+        <div class="summary-row" id="price-row" hidden><span>Harga / kursi</span><span id="price"></span></div>
+        <div class="summary-row total" id="total-row" hidden><span>Total</span><span id="total"></span></div>
+        <p style="color:var(--muted);font-size:.82rem;margin:8px 0 0" id="max-info"></p>
+        <button class="btn btn-primary btn-block" id="book-btn" disabled>Pesan Sekarang</button>
+        <button class="btn btn-outline btn-block" id="clear-btn" style="margin-top:8px" disabled>Hapus Pilihan</button>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="confirm" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h3 id="confirm-title">Konfirmasi Pemesanan</h3>
+      <div class="summary-row"><span>Nama</span><span id="c-name"></span></div>
+      <div class="summary-row"><span>WhatsApp</span><span id="c-wa"></span></div>
+      <div class="summary-row"><span>Kursi</span><span id="c-seats"></span></div>
+      <div class="summary-row total" id="c-total-row" hidden><span>Total</span><span id="c-total"></span></div>
+      <p class="notice" style="margin-top:12px">Pastikan data sudah benar. Kursi yang sudah dipesan tidak dapat diubah sendiri.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="c-cancel" type="button">Kembali</button>
+        <button class="btn btn-primary" id="c-ok" type="button">Ya, Pesan</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">© Nobar YSU</footer>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/seatmap.js"></script>
+  <script src="/assets/js/seats.js"></script>
+</body>
+</html>

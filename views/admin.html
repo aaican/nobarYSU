@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dashboard Admin</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/admin"><span class="brand-mark">🎬</span><span>NOBAR YSU · ADMIN</span></a>
+      <div class="topbar-user"><button type="button" class="link-btn" id="logout">Keluar</button></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="admin-head">
+      <div>
+        <h1>Laporan Pemesanan Tiket</h1>
+        <p id="event-desc"></p>
+      </div>
+      <div class="actions">
+        <span style="color:var(--muted);font-size:.82rem;align-self:center" id="updated"></span>
+        <button class="btn btn-outline" id="refresh" type="button">↻ Muat Ulang</button>
+        <a class="btn btn-primary" href="/api/admin/export.csv">⬇ Unduh CSV</a>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <h2 class="section-title">Denah Keterisian Kursi</h2>
+    <div id="seatmap"></div>
+
+    <h2 class="section-title">Daftar Pemesanan</h2>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Cari nama, nomor WhatsApp, kode, atau kursi…">
+      <select id="status-filter">
+        <option value="all">Semua status</option>
+        <option value="confirmed">Berhasil</option>
+        <option value="cancelled">Dibatalkan</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Kode</th>
+            <th>Nama</th>
+            <th>WhatsApp</th>
+            <th>Kursi</th>
+            <th>Jumlah</th>
+            <th class="price-col">Total</th>
+            <th>Waktu Pesan</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="cancel-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+      <h3 id="cancel-title">Batalkan Pemesanan?</h3>
+      <p id="cancel-text" style="color:var(--muted)"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancel-no" type="button">Tidak</button>
+        <button class="btn btn-primary" id="cancel-yes" type="button">Ya, Batalkan</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">© Nobar YSU</footer>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/seatmap.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>
